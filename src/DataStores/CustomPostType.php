@@ -33,6 +33,13 @@ abstract class CustomPostType extends DataStoreWP {
 	protected static bool $block_editor = true;
 
 	/**
+	 * Whether WordPress 7.2+ may send visitors to this post type
+	 * through the /random/ redirect. A 'randomable' value passed
+	 * to register_post_type() takes precedence.
+	 */
+	protected static bool $randomable = false;
+
+	/**
 	 * Default permissions for the post type.
 	 */
 	protected static array $default_permissions = [
@@ -92,6 +99,19 @@ abstract class CustomPostType extends DataStoreWP {
 		if ( property_exists( static::class, 'block_editor' ) && false === static::$block_editor ) {
 			add_filter( 'use_block_editor_for_post_type', [ static::class, 'disable_block_editor' ], 10, 2 );
 		}
+
+		add_filter( 'register_post_type_args', [ static::class, 'set_randomable_default' ], 10, 2 );
+	}
+
+	/**
+	 * Apply the $randomable default unless the registration sets it.
+	 */
+	public static function set_randomable_default( array $args, string $post_type ): array {
+		if ( static::get_key() === $post_type ) {
+			$args['randomable'] ??= static::$randomable;
+		}
+
+		return $args;
 	}
 
 	/**

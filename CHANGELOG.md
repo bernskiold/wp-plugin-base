@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file. This projec
 
 ## [Unreleased]
 
+## [2.5.0] - Unreleased
+
+### Changed
+
+- Custom post types are now kept out of the WordPress 7.2 `/random/` redirect by default. Set `protected static bool $randomable = true;` on a data store to opt back in. A `randomable` value passed to `register_post_type()` still takes precedence.
+- The post type stub sets `'randomable' => false` and uses the `dashicons-groups` menu icon. The old `dashicons-users` icon does not exist in WordPress.
+
 ## [2.4.1] - 2021-10-05
 
 ### Fixed
