@@ -72,35 +72,35 @@ abstract class Log {
 	}
 
 	public static function debug( string $message, array $context = [] ): void {
-		static::get()->addDebug( $message, $context );
+		static::get()->debug( $message, $context );
 	}
 
 	public static function info( string $message, array $context = [] ): void {
-		static::get()->addInfo( $message, $context );
+		static::get()->info( $message, $context );
 	}
 
 	public static function notice( string $message, array $context = [] ): void {
-		static::get()->addNotice( $message, $context );
+		static::get()->notice( $message, $context );
 	}
 
 	public static function warning( string $message, array $context = [] ): void {
-		static::get()->addWarning( $message, $context );
+		static::get()->warning( $message, $context );
 	}
 
 	public static function error( string $message, array $context = [] ): void {
-		static::get()->addError( $message, $context );
+		static::get()->error( $message, $context );
 	}
 
 	public static function critical( string $message, array $context = [] ): void {
-		static::get()->addCritical( $message, $context );
+		static::get()->critical( $message, $context );
 	}
 
 	public static function alert( string $message, array $context = [] ): void {
-		static::get()->addAlert( $message, $context );
+		static::get()->alert( $message, $context );
 	}
 
 	public static function emergency( string $message, array $context = [] ): void {
-		static::get()->addEmergency( $message, $context );
+		static::get()->emergency( $message, $context );
 	}
 
 }

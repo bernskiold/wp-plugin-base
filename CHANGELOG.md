@@ -10,6 +10,7 @@ All notable changes to this project will be documented in this file. This projec
 
 - Custom post types are now kept out of the WordPress 7.2 `/random/` redirect by default. Set `protected static bool $randomable = true;` on a data store to opt back in. A `randomable` value passed to `register_post_type()` still takes precedence.
 - The post type stub sets `'randomable' => false` and uses the `dashicons-groups` menu icon. The old `dashicons-users` icon does not exist in WordPress.
+- Monolog 2 and 3 are now allowed (`~1.25|^2.10|^3`). `Log` calls the PSR-3 methods (`debug()`, `error()` and so on), which all three versions support. Plugins that call `Log::debug()` and the other `Log` methods need no changes.
 
 ## [2.4.1] - 2021-10-05
 
